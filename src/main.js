@@ -5007,6 +5007,18 @@ function positionGiftTextOverlay() {
     guard += 1;
   }
   positionOverlayLikeWish(el, { keepFontSize: true });
+
+  // 多行祝福：按实际高度再往上抬，避免压到爱心
+  const heartY = projectHeartScreenY();
+  if (heartY != null) {
+    const rect = el.getBoundingClientRect();
+    const gap = Math.max(14, rect.height * 0.08);
+    const overflow = rect.bottom - (heartY - gap);
+    if (overflow > 0) {
+      const top = (parseFloat(el.style.top) || rect.top) - overflow;
+      el.style.top = Math.max(rect.height / 2 + 8, top) + 'px';
+    }
+  }
 }
 
 function cleanupGiftText() {

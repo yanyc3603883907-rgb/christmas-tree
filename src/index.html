@@ -425,7 +425,8 @@
       stroke-width: 2;
       stroke-linecap: round;
       stroke-dasharray: 157.08;
-      stroke-dashoffset: calc(157.08 - 149 * var(--mic-level, 0));
+      /* 静音时保留一小段弧，提醒“正在听”；音量越大弧越长 */
+      stroke-dashoffset: calc(138.23 - 138.23 * var(--mic-level, 0));
       transform: rotate(-90deg);
       transform-origin: 28px 28px;
       filter: drop-shadow(0 0 5px rgba(255, 190, 120, 0.9));
