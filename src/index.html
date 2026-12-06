@@ -18,7 +18,7 @@
       }
 
       var seenErrors = {};
-      function showError(msg) {
+      function showError(msg, kind) {
         var key = String(msg).slice(0, 240);
         if (seenErrors[key]) return;
         seenErrors[key] = 1;
@@ -30,8 +30,24 @@
         }
         var line = document.createElement('div');
         line.textContent = msg;
+        if (kind) line.setAttribute('data-wish-watchdog', kind);
         el.appendChild(line);
       }
+
+      function clearWatchdogError(kind) {
+        var el = document.getElementById('wish-error');
+        if (!el) return;
+        var nodes = el.querySelectorAll(
+          kind ? '[data-wish-watchdog="' + kind + '"]' : '[data-wish-watchdog]'
+        );
+        for (var i = 0; i < nodes.length; i++) {
+          var key = String(nodes[i].textContent || '').slice(0, 240);
+          delete seenErrors[key];
+          if (nodes[i].parentNode) nodes[i].parentNode.removeChild(nodes[i]);
+        }
+        if (!el.firstChild) el.textContent = '';
+      }
+      window.__wishClearWatchdogError = clearWatchdogError;
 
       function showHud(msg) {
         var el = document.getElementById('wish-hud');
@@ -84,13 +100,15 @@
         return origError.apply(console, arguments);
       };
 
+      /* 单文件体积较大，手机上解析可能超过 2.5s。先等久一点；
+         若误报，主脚本启动/首帧渲染成功后会清掉这条 watchdog 提示。 */
       setTimeout(function () {
         if (!window.__wishThreeLoaded) {
-          showError('脚本未运行：3D 代码没有启动。请用 Chrome 打开完整的 index.html。');
+          showError('脚本未运行：3D 代码没有启动。请用 Chrome 打开完整的 index.html。', 'not-started');
         } else if (!window.__wishRenderOk) {
-          showError('场景已加载，但还没有成功渲染。');
+          showError('场景已加载，但还没有成功渲染。', 'not-rendered');
         }
-      }, 2500);
+      }, 8000);
     })();
   </script>
   <!-- 霞鹜文楷：异步加载，不阻塞场景初始化。按 unicode-range 分片。

@@ -8,6 +8,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import qrcode from 'qrcode-generator';
 
 window.__wishThreeLoaded = true;
+if (window.__wishClearWatchdogError) window.__wishClearWatchdogError('not-started');
 if (window.__wishHud) {
   window.__wishHud('three loaded r' + THREE.REVISION);
 }
@@ -5371,6 +5372,7 @@ function renderFrame() {
     const hud = document.getElementById('wish-hud');
     const prev = hud && hud.textContent ? hud.textContent.replace(/\s+$/, '') : '';
     window.__wishRenderOk = true;
+    if (window.__wishClearWatchdogError) window.__wishClearWatchdogError();
     if (window.__wishHud) {
       window.__wishHud((prev ? prev + '\n' : '') + 'render ok');
     }
