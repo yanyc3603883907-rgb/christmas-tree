@@ -1,0 +1,46 @@
+@font-face {
+  font-family: 'Letter Serif';
+  src: url('../../assets/fonts/letter-serif-light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'UI Serif';
+  src: url('../../assets/fonts/ui-serif.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mono';
+  src: url('../../assets/fonts/mono.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mono';
+  src: url('../../assets/fonts/mono-light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Garamond';
+  src: url('../../assets/fonts/garamond.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter UI';
+  src: url('../../assets/fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --serif: 'UI Serif', 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
+  --mono: 'Mono', ui-monospace, 'SF Mono', 'Menlo', 'Consolas', monospace;
+}

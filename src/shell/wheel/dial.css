@@ -1,0 +1,90 @@
+.sw-panel {
+  position:absolute; inset:0; pointer-events:auto; touch-action:none;
+}
+.sw-dial {
+  position:absolute; bottom:0; right:0;
+  width:180px; height:180px;
+  transform-origin:100% 100%;
+  border-top-left-radius:100%;
+  background:var(--silt),
+    radial-gradient(circle at 100% 100%,#9f9081 39%,#c2b4a5 45%,#c9bbad 56%,#d4c7b9 80%,#d9ccbf 89%,#e5dacc 94%,#dfd2c3 96%,#c2b3a2 99%,#958675);
+  box-shadow:-1px 2px 4px #271b1459,-5px 6px 16px #31241d4f,-9px 11px 32px #291f1928,inset 1px 1px 2px #fff9;
+}
+.sw-ring {
+  position:absolute; inset:0; border-radius:100% 0 0;
+  overflow:hidden; cursor:grab; transform-origin:bottom right;
+}
+.sw-ring:active {cursor:grabbing}
+.sw-ticks {
+  position:absolute; inset:0; width:100%; stroke:#917f6e; stroke-width:1.55;
+  filter:drop-shadow(0 .65px .24px #fff9); pointer-events:none;
+}
+.sw-name {
+  position:absolute; left:100%; top:100%;
+  width:32px; height:32px;
+  border-radius:50%; display:grid; place-items:center;
+}
+.sw-name svg { width:23px; height:23px; stroke-width:1.65; pointer-events:none }
+.sw-name.collected:after {
+  content:''; position:absolute; top:1px; right:1px;
+  width:3px; height:3px; border-radius:50%; background:#736557;
+  box-shadow:0 .7px .4px #fff9;
+}
+.sw-shell .sw-pull {
+  position:absolute; left:65px; top:65px;
+  width:40px; height:23px; transform:translate(-50%,-50%) rotate(-45deg);
+  border-radius:14px;
+}
+.sw-pull:before {
+  content:''; position:absolute; top:10px; left:10px;
+  width:20px; height:3px; border-radius:4px; background:#b7a696;
+  box-shadow:inset .2px 1px 1.5px #58433299,0 1px 1px #fff9;
+}
+.sw-led {
+  position:absolute; top:100%; left:100%; width:3.6px; height:3.6px; margin:-1.8px;
+  border-radius:50%; background:#fff6dc;
+  box-shadow:0 0 3px 1px #ffe6ab,0 0 7px 3px #ffa85c70,0 0 15px 5px #ff974744;
+  pointer-events:none;
+}
+.sw-led.dim {
+  background:#a6907b;
+  box-shadow:inset 0 1px 2px #46332593,0 1px 1px #fff7;
+}
+.sw-shell .sw-enter {
+  position:absolute; bottom:0; right:0; width:42%; height:42%;
+  border-top-left-radius:100%;
+  background:var(--silt),radial-gradient(circle at 95% 100%,#b7a899,#ccbeae 71%,#e0d6c8 91%,#c2b4a5);
+  box-shadow:-.7px -1px 1.6px #4b3e30be,-1.3px -1.8px 1px #907d6b,-2px -2.5px 1.5px #fff7,
+    inset 2px 2px 4px #fff6,-3px 3px 7px #65523e44;
+  transform-origin:bottom right;
+}
+.sw-enter:before {
+  content:''; position:absolute; bottom:32px; right:32px; transform:translate(50%,50%);
+  width:11px; height:11px; border-radius:50%;
+  background:linear-gradient(145deg,#ac9c8d,#e3d8ca);
+  box-shadow:inset 1px 1.5px 2.5px #5d4e3e85,.4px 1px 1px #fff9;
+}
+.sw-dent {
+  position:absolute; top:100%; left:100%; width:54px; height:54px;
+  margin:-27px; border-radius:50%; pointer-events:none; opacity:0;
+  background:radial-gradient(circle 20px at 56% 60%,#fff6dc46,transparent),
+             radial-gradient(circle 21px at 44% 41%,#4d341b33,transparent);
+}
+.sw-shell button:focus-visible, .sw-shell input:focus-visible {outline:2px solid #4a4035;outline-offset:2px}
+
+.sw-name {opacity:.72;transition:opacity .1s}
+.sw-name.locked {opacity:.43}
+.sw-name.focused {opacity:1}
+.sw-name.focused svg g[stroke="#817267"] {stroke:#68594d}
+.sw-name svg {transition:transform .13s var(--ease-out)}
+.sw-name.focused svg {transform:scale(1.19)}
+.sw-shell.reduced .sw-name svg {transition:none}
+.sw-note {
+  position:absolute; right:max(18px,var(--safe-right)); bottom:calc(var(--radius) + 17px);
+  font:400 12px/1.65 var(--song); letter-spacing:.1em; color:#43382f;
+  text-shadow:0 1px 3px #fff9;
+  pointer-events:none; white-space:nowrap;
+}
+.in-tree .sw-note {color:#fff9ef;text-shadow:0 1px 3px #000,0 0 9px #000}
+.sw-note.pulling {bottom:calc(var(--radius) * 1.26 + 12px)}
+.sw-dot[aria-expanded=false] ~ .sw-panel, .sw-wall[aria-hidden=true] {pointer-events:none}

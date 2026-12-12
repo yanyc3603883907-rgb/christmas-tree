@@ -1,0 +1,60 @@
+@import './type.css';
+
+#shell > .sw-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  color: #51483e;
+  --silt: url('./silt.png');
+}
+/* base.css 的 #shell > * 覆盖了加载层的 pointer-events。透明后必须放行，
+   否则既拦截滚轮，也拦截下面的树。显示时仍由 loader 挡住输入。 */
+#shell > .tree-loader:not(.on), #shell > .stage { pointer-events:none }
+.sw-shell:not(.keyboard) button:focus-visible { outline:none }
+.sw-shell button {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  font: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.sw-shell button:focus-visible { outline: 1px solid #594c41; outline-offset: 2px }
+.sw-shell .sw-dot {
+  position:absolute; right:0; bottom:0;
+  width:64px; height:64px; pointer-events:auto;
+  touch-action:none; -webkit-touch-callout:none;
+}
+.sw-dot i, .sw-dot::after {
+  position:absolute; bottom:0; right:0;
+  width:32px; height:32px; border-radius:100% 0 0;
+  transform-origin:bottom right; pointer-events:none;
+  box-shadow:inset .6px .6px 0 #fff9;
+}
+.sw-dot i {
+  background:linear-gradient(135deg,#fff9ed54,#f8f3e817);
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+}
+.in-tree .sw-dot[aria-expanded=false] {opacity:0}
+.in-tree .sw-dot.hint span, .in-tree .sw-dot.hint::after {animation:none}
+.sw-dot::after {
+  content:''; opacity:0;
+}
+.sw-dot.hint::after { animation:sw-ripple 1.9s .44s 2 var(--ease-out) }
+.sw-dot span {
+  position:absolute; white-space:nowrap;
+  right:calc(40px + var(--safe-right)); bottom:calc(23px + var(--safe-bottom));
+  color:#43372c; text-shadow:0 1px 3px #fff9;
+  font:400 13px/1.6 var(--serif); letter-spacing:.12em;
+  opacity:0; pointer-events:none;
+}
+.sw-dot.hint span { animation:sw-hint 5.4s .5s both var(--ease-out) }
+@keyframes sw-ripple { from {opacity:.8} to {opacity:0;transform:scale(1.88)} }
+@keyframes sw-hint { 0%,100% {opacity:0} 18%,78% {opacity:1} }
+.sw-shell.reduced .sw-dot::after {animation:none}
+.sw-shell.keyboard .sw-dot[aria-expanded=true] {outline:none}

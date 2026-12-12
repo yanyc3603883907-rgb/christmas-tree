@@ -1,0 +1,56 @@
+@font-face{font-family:FlightDIN;src:url(../../../assets/fonts/D-DIN.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:FlightDIN;src:url(../../../assets/fonts/D-DIN-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+/* After slow loads the shell can leave dim and off set together. */
+body:has(#tree-ui>.flight26) .st-title.dim.off{opacity:0}
+#tree-ui>.flight26{pointer-events:none;position:absolute;inset:0;overflow:hidden;font-family:FlightDIN,var(--serif);color:#f6f7fb}
+.flight26 [hidden]{display:none!important}
+.flight26>div{position:absolute}
+.flight26 .curtain{inset:0;background:#020204}
+.flight26 .slug{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.flight26 .slug b{font-size:clamp(38px,12vmin,82px);line-height:1;letter-spacing:-.015em}
+.flight26 .slug small{font-size:10px;letter-spacing:.25em;margin-top:13px;opacity:.72}
+.flight26 .tape{inset:auto 0 0;height:calc(72px + var(--safe-bottom));background:linear-gradient(transparent,rgba(3,7,13,.47));color:rgba(255,255,255,.74);text-shadow:0 1px 4px #101620}
+.flight26 .side,.flight26 .met{position:absolute;bottom:calc(12px + var(--safe-bottom))}
+.flight26 .side{display:flex;align-items:center;gap:11px;font-size:10px;line-height:15px;letter-spacing:.055em}
+.flight26 .side svg{width:34px;fill:currentColor}
+.flight26 .side b{display:inline-block;text-align:right;font-size:13px;letter-spacing:.035em;min-width:39px;margin:0 3px}
+.flight26 .side b+b{min-width:24px}
+.flight26 .heavy{left:max(var(--safe-left),min(12vw,150px))}
+.flight26 .ship{right:max(var(--safe-right),min(12vw,150px),85px);flex-direction:row-reverse}
+.flight26 .station{position:absolute;left:calc(18px + var(--safe-left));bottom:calc(52px + var(--safe-bottom));font:700 10px FlightDIN,var(--sans);letter-spacing:.14em}
+.flight26 .met{left:50%;transform:translateX(-50%);text-align:center;letter-spacing:.05em;font-size:16px;line-height:17px}
+.flight26 .met small{font-size:10px;letter-spacing:.17em}
+.flight26 .single .heavy{opacity:.34}
+.flight26 .cue,.flight26 .return,.flight26 .tag{width:100%;text-align:center;text-shadow:0 1px 7px #050507,0 0 2px #16130f;letter-spacing:.13em}
+.flight26 .cue{font:12px var(--serif);top:calc(20px + var(--safe-top))}
+.flight26 .cue.hold{top:58%;color:#fff;text-shadow:0 1px 4px #2d201b,0 0 10px #261912;transform:translateX(-19%)}
+.flight26 .return{font:14px var(--serif);bottom:21%;letter-spacing:.27em}
+.flight26 .tag{font-size:11px;bottom:calc(17% + var(--safe-bottom));letter-spacing:.19em}
+.flight26 .approach{inset:auto 0 0;display:flex;align-items:flex-end;justify-content:center;gap:4vw;height:calc(74px + var(--safe-bottom));padding-bottom:calc(17px + var(--safe-bottom));background:linear-gradient(transparent,rgba(2,6,12,.47));text-shadow:0 1px 5px #101620;font-size:10px;letter-spacing:.1em}
+.flight26 .approach b{display:inline-block;text-align:right;min-width:36px;font-size:15px;letter-spacing:.02em}
+.flight26 .approach span:last-child{position:relative}
+.flight26 .approach span:last-child::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:#ffffff42}
+.flight26 .cue.landing{width:auto;left:calc(6vw + var(--safe-left));top:24%}
+.flight26 .approach i{display:block;background:currentColor;width:66px;height:2px;margin-top:3px;transform-origin:left}
+.flight26 .trim{left:50%;transform:translateX(-50%);bottom:calc(16px + var(--safe-bottom));text-align:center;font-size:11px;letter-spacing:.13em;text-shadow:0 1px 4px #01040b}
+.flight26 .trim div{width:88px;height:1px;background:linear-gradient(to right,#fff9 45%,transparent 45% 55%,#fff9 55%);margin-bottom:15px;filter:drop-shadow(0 1px 2px #050811)}
+.flight26 .trim i{position:absolute;left:40px;top:-3px;border:4px solid transparent;border-top:none;border-bottom:6px solid white}
+.flight26 .burn span:last-child{color:#ffcd92}
+.flight26 .again{position:absolute;bottom:calc(4% + var(--safe-bottom));left:50%;transform:translateX(-50%);font:12px var(--serif);padding:13px 22px;letter-spacing:.16em;pointer-events:auto;color:white;background:none;border:none;text-shadow:0 1px 5px #08090e}
+@media(max-width:565px){
+ .flight26 .cue.landing{left:0;top:calc(18px + var(--safe-top));width:100%}
+ .flight26 .approach{gap:3vw;bottom:46px;background:none}
+ .flight26 .approach b{display:block;text-align:left}
+ .flight26 .approach i{width:43px}
+}
+.flight26 .stamps{left:calc(14px + var(--safe-left));bottom:calc(9px + var(--safe-bottom));display:flex}
+.flight26 .stamp{width:39px;padding:9px;opacity:.86;filter:drop-shadow(0 1px 3px #16130f)}
+.flight26 .ghost{top:0;left:0;width:32px}
+@media(max-width:720px){
+ .flight26 .side svg{display:none}
+ .flight26 .heavy{left:calc(16px + var(--safe-left))}
+ .flight26 .ship{right:calc(78px + var(--safe-right))}
+}
+@media(max-width:565px){
+ .flight26 .side{display:none}
+}

@@ -1,6 +1,10 @@
-node_modules/
-dist/
-.env
-.secrets
-*.log
-.DS_Store
+node_modules
+dist
+docs/_log-*.txt
+*.blend1
+docs/brand/_frames
+shots
+docs/logs
+docs/brand/_frames
+docs/brand/ref
+tools/fonts-src

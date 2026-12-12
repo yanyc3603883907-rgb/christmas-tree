@@ -1,0 +1,17 @@
+@font-face {
+  font-family: 'Trees Song';
+  src: url('./serif-subset.woff') format('woff');
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Trees Plex';
+  src: url('../../../tools/fonts-src/IBMPlexMono-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+.sw-hub, .sw-shell {
+  --song: 'Trees Song', var(--serif);
+  --plex: 'Trees Plex', var(--mono);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}

@@ -1,0 +1,14 @@
+{
+  "name": "wish-tree",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.4",
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

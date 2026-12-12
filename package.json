@@ -1,14 +1,22 @@
 {
-  "name": "wish-tree",
+  "name": "christmas-trees-2026",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "node build.mjs"
-  },
-  "dependencies": {
-    "qrcode-generator": "^2.0.4",
-    "three": "0.160.0"
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "shot": "node tools/shot.mjs"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "gltfpack": "^0.24.0",
+    "puppeteer-core": "^24.10.0",
+    "vite": "^6.3.5"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.14.0",
+    "astronomy-engine": "^2.1.19",
+    "postprocessing": "^6.36.4",
+    "three": "^0.170.0"
   }
 }
