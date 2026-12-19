@@ -28,8 +28,9 @@
     #boot .s{margin-top:14px;font:500 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.26em;color:rgba(255,255,255,.5)}
     #boot .m{margin-top:10px;font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.55);min-height:1.5em}
   </style>
-  
-    
+  <script type="module" crossorigin src="./assets/index-CiQRVK6L.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-C4c8NXVH.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-oJUg6mKy.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -41,23 +42,5 @@
       var s=(Date.now()-t0)/1000;b.querySelector('.m').textContent=s>6?'网络有点慢，正在下载，请稍等':'';},1000);})();
   </script>
   <noscript>这个页面需要开启 JavaScript。</noscript>
-<script>
-(function(){
-  var bases=["https://unpkg.com/@feilciathegoat/dec26@1.0.2/"], local='./', entry="assets/index-C0Cpykpq.js", css="assets/index-oJUg6mKy.css";
-  var chosen=false;
-  function go(base){
-    if(chosen)return; chosen=true;
-    window.__ASSET_BASE__=base===local?'':base;
-    if(css){var l=document.createElement('link');l.rel='stylesheet';l.crossOrigin='anonymous';l.href=base+css;document.head.appendChild(l);}
-    var s=document.createElement('script');s.type='module';s.crossOrigin='anonymous';s.src=base+entry;
-    s.onerror=function(){ if(base!==local){ chosen=false; go(local); } };
-    document.body.appendChild(s);
-  }
-  // 探测 CDN，谁先响应用谁；全部失败立刻用本站，6 秒都没响应也用本站（国内 github.io 很慢，所以多等 CDN 一会儿）
-  var failed=0;
-  bases.forEach(function(b){var i=new Image();i.onload=function(){go(b)};i.onerror=function(){if(++failed===bases.length)go(local)};i.src=b+'assets/probe.gif';});
-  setTimeout(function(){go(local)}, bases.length?6000:0);
-})();
-</script>
 </body>
 </html>
