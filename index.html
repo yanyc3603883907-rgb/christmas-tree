@@ -111,18 +111,26 @@ body.rd-active #shell,body.rd-active #tree-ui{visibility:hidden;pointer-events:n
   const npmEdges = ['https://unpkg.com/'+pkg, 'https://gcore.jsdelivr.net/npm/'+pkg, 'https://cdn.jsdelivr.net/npm/'+pkg]
   const gitEdges = ['https://testingcf.jsdelivr.net/gh/'+repo, 'https://cdn.jsdelivr.net/gh/'+repo]
   const history = [new Map(),new Map()]
+  // Do not let an edge returning 404 during a rollout delay every file in
+  // the next scene. Keep it as a last resort and probe it again later.
+  const cooling = new Map()
   let duplicates=0
   function candidates(file){
     const total=assets[file][0]
     const packet=compact[file]
     const routes=[]
     const append=(base,info=null)=>routes.push({base,info})
-    if(shared.has(file) && (!packet || typeof DecompressionStream==='function')){
-      if(packet){
+    const canUnpack=packet && shared.has(file) && typeof DecompressionStream==='function'
+    if(shared.has(file) && (!packet || canUnpack)){
+      if(canUnpack){
+        // Keep compact copies on three independent routes. In particular,
+        // a slow npm sync should never force a full-size basin download.
         append(npmEdges[0],packet)
         append(gitEdges[0],packet)
-        append(root)
+        append(root,packet)
         append(npmEdges[1],packet)
+        append(gitEdges[1],packet)
+        append(npmEdges[2],packet)
       }else{
         // Spread independent cold requests between two connections. Use
         // the already-open Pages connection for the small shell.
@@ -133,15 +141,28 @@ body.rd-active #shell,body.rd-active #tree-ui{visibility:hidden;pointer-events:n
         }
         append(gitEdges[0])
         append(npmEdges[1]===routes[0].base?npmEdges[2]:npmEdges[1])
+        append(gitEdges[1])
       }
     }else{
       append(root)
       append(gitEdges[0])
       append('https://fastly.jsdelivr.net/gh/'+repo)
     }
-    if(shared.has(file))append(gitEdges[1])
     const scores=history[+(total>380000)]
-    return routes.map((r,i)=>({...r,rank:i*125+(scores.get(r.base)??0)})).sort((a,b)=>a.rank-b.rank)
+    const now=performance.now()
+    const order=routes.map((r,i)=>({
+      ...r, rank:i*125+(scores.get(r.base)??0)+(cooling.get(r.base)>now?4000:0)
+    })).sort((a,b)=>a.rank-b.rank)
+    if(canUnpack){
+      // Always allow the original GLB, even on a broken gzip implementation.
+      const available=order.filter(r=>r.rank<2500).length
+      order.splice(Math.min(3,available),0,{base:root,info:null})
+      order.push({base:gitEdges[1],info:null})
+    }else{
+      // Bypass stale HTTP cache entries once before surfacing a retry.
+      order.push({base:root,info:null,reload:true})
+    }
+    return order
   }
   async function unpack(bytes, expected, mode){
     const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader()
@@ -204,13 +225,17 @@ body.rd-active #shell,body.rd-active #tree-ui{visibility:hidden;pointer-events:n
       },180)
       async function start(){
         if(done||live.size>=2||next>=choices.length)return
-        const pos=next++,{base,info}=choices[pos], c=new AbortController()
+        const pos=next++,{base,info,reload}=choices[pos], c=new AbortController()
         const [key,length,hash]=info || [file,...assets[file]]
         const now=performance.now()
         const f={c,t0:now,last:now,length,read:0}
         live.add(f)
         let idle
-        const reset=()=>{clearTimeout(idle);idle=setTimeout(()=>{stats.stalled++;c.abort()},5200)}
+        const reset=()=>{
+          clearTimeout(idle)
+          const timeout=reload?9500:(f.read && length>380000?8000:5200)
+          idle=setTimeout(()=>{stats.stalled++;c.abort()},timeout)
+        }
         const feed=n=>{
           reset()
           f.last=performance.now()
@@ -223,7 +248,7 @@ body.rd-active #shell,body.rd-active #tree-ui{visibility:hidden;pointer-events:n
         }
         reset()
         try{
-          const r=await native(base+key,{credentials:'omit',signal:c.signal})
+          const r=await native(base+key,{credentials:'omit',signal:c.signal,cache:reload?'reload':'default'})
           if(!r.ok||r.status!==200||/^text\/html/i.test(r.headers.get('content-type')||''))throw Error('HTTP '+r.status)
           let bytes
           if(r.body?.getReader){
@@ -250,6 +275,7 @@ body.rd-active #shell,body.rd-active #tree-ui{visibility:hidden;pointer-events:n
           }
           if(done)return
           const cost=Math.min(2200,(f.last-f.t0)/(1+length/180000))
+          cooling.delete(base)
           scores.set(base,Math.max(-330,Math.min(1050,cost-520)))
           stats.complete++
           stats.sources[new URL(base).host]=(stats.sources[new URL(base).host]||0)+1
@@ -262,7 +288,8 @@ body.rd-active #shell,body.rd-active #tree-ui{visibility:hidden;pointer-events:n
           if(done)return
           c.abort()
           live.delete(f)
-          scores.set(base,2600)
+          if(base!==root)cooling.set(base,performance.now()+25000)
+          scores.delete(base)
           if(!live.size){
             if(next<choices.length)start()
             else finish(Error('资源下载失败 '+file+' ('+e.message+')'))
