@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+  <meta name="game-build" content="a1ceb781cb1cfb9c15da724d90b61ea5a9da28a5">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#050507" />
@@ -28,9 +29,9 @@
     #boot .s{margin-top:14px;font:500 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.26em;color:rgba(255,255,255,.5)}
     #boot .m{margin-top:10px;font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.55);min-height:1.5em}
   </style>
-  <script type="module" crossorigin src="./assets/index-CZCd6Zil.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three--j-7zjwx.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-faewDxIz.css">
+  
+  
+  
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -42,5 +43,129 @@
       var s=(Date.now()-t0)/1000;b.querySelector('.m').textContent=s>6?'网络有点慢，正在下载，请稍等':'';},1000);})();
   </script>
   <noscript>这个页面需要开启 JavaScript。</noscript>
+<script>(function bootstrap({ bases, css, scripts, shared }) {
+  const head = document.head
+  const local = './'
+  const queue = []
+  const supports = document.createElement('link').relList
+  const preload = supports && supports.supports && supports.supports('modulepreload')
+  let started = false, pending = 0, busy = false, done = false
+  let staticBase = ''
+  for (const base of shared) {
+    const probe = new Image()
+    probe.crossOrigin = 'anonymous'
+    probe.onload = () => { if (!staticBase) staticBase = base }
+    probe.src = base + 'assets/probe.gif'
+  }
+  function localStart() {
+    if (started || done) return
+    started = true
+    candidate(local)
+  }
+  function next() {
+    if (done || busy) return
+    if (!queue.length) {
+      if (!pending) {
+        if (!started) return localStart()
+        clearInterval(window.__bootTimer)
+        const msg = document.querySelector('#boot .m')
+        if (msg) {
+          msg.textContent = '下载中断，轻触重试'
+          document.getElementById('boot').onclick = () => location.reload()
+        }
+      }
+      return
+    }
+    busy = true
+    const { base, style } = queue.shift()
+    const localSource = base === local
+    let stale = false, timer
+    function retry() {
+      if (stale || done) return
+      stale = true
+      clearTimeout(timer)
+      style.remove()
+      busy = false
+      next()
+    }
+    function launch() {
+      if (stale || done) return
+      clearTimeout(timer)
+      style.media = 'all'
+      window.__ASSET_BASE__ = localSource ? '' : base;
+      (function sharedFetch(allowed,source) {
+  const direct=window.fetch.bind(window), localRoot=new URL('./',document.baseURI).href
+  const root=window.__ASSET_BASE__||localRoot
+  const available=new Set(allowed)
+  window.fetch=async function(input,opts){
+    const cdn=source()
+    if(!cdn||!window.AbortController)return direct(input,opts)
+    const key=input instanceof Request?input.url:new URL(String(input),document.baseURI).href
+    if(!key.startsWith(root)||!available.has(key.slice(root.length)))return direct(input,opts)
+    const req=new Request(input,opts)
+    if(req.method!=='GET'||req.signal.aborted)return direct(input,opts)
+    const ctrl=new AbortController(),abort=()=>ctrl.abort()
+    req.signal.addEventListener('abort',abort,{once:true})
+    const timer=setTimeout(abort,3600)
+    try{
+      const res=await direct(cdn+key.slice(root.length),{signal:ctrl.signal,headers:req.headers,credentials:'omit'})
+      if(res.ok)return res
+      res.body?.cancel().catch(()=>{})
+    }catch(e){if(req.signal.aborted)throw e}
+    finally{clearTimeout(timer);req.signal.removeEventListener('abort',abort)}
+    return direct(input,opts)
+  }
+})(["assets/claude/study-depth.bin","assets/doubao-character/doubao.glb","assets/doubao/home.glb","assets/gpt/room/room-low.glb","assets/gpt/room/room.glb","assets/spacex/vehicle/starship-lod.glb","assets/spacex/vehicle/starship.glb","assets/doubao/winter.glb","assets/doubao/hearth-small.jpg","assets/doubao/hearth.jpg","assets/claude/poster.jpg","assets/doubao/poster.jpg","assets/gemini/poster.jpg","assets/gpt/poster.jpg","assets/spacex/poster.jpg","assets/gemini/constellations.lines.json","assets/gemini/mw.json","assets/gemini/starnames.json","assets/gemini/stars.6.json","assets/gpt/tips.json","assets/gpt/fonts/OFL.txt","assets/claude/day.webp","assets/doubao-character/fleece.webp","assets/doubao-character/hide.webp","assets/claude/night.webp","assets/doubao-character/rib.webp","assets/doubao-character/rubber.webp","assets/spacex/vfx/scatter.webp","assets/doubao-character/silk.webp","assets/spacex/vehicle/steel-1024.webp","assets/spacex/vehicle/steel-2048.webp","assets/doubao-character/stitch.webp","assets/doubao-character/twill.webp","assets/claude/wide.webp","assets/doubao-character/yarn.webp","assets/gpt/fonts/Geist.woff2","assets/gpt/fonts/GeistMono.woff2"],()=>staticBase);
+      if (shared.length) window.__MEDIA_BASE__ = './'
+      const s = document.createElement('script')
+      s.type = 'module'
+      s.crossOrigin = 'anonymous'
+      s.integrity = scripts[0].integrity
+      s.src = base + scripts[0].path
+      s.onerror = retry
+      s.onload = () => {
+        done = true
+        queue.forEach(item => item.style.remove())
+      }
+      document.body.appendChild(s)
+    }
+    if (!preload) return launch()
+    if (!localSource) timer = setTimeout(retry, 14000)
+    let count = scripts.length
+    for (const script of scripts) {
+      const link = document.createElement('link')
+      link.rel = 'modulepreload'
+      link.crossOrigin = 'anonymous'
+      link.integrity = script.integrity
+      link.href = base + script.path
+      link.onload = () => { if (!--count) launch() }
+      link.onerror = retry
+      head.appendChild(link)
+    }
+  }
+  function candidate(base) {
+    pending++
+    const style = document.createElement('link')
+    style.rel = 'stylesheet'
+    style.crossOrigin = 'anonymous'
+    style.media = 'not all'
+    style.integrity = css.integrity
+    style.href = base + css.path
+    style.onload = () => {
+      pending--
+      if (done) return style.remove()
+      queue.push({ base, style })
+      next()
+    }
+    style.onerror = () => {
+      pending--
+      style.remove()
+      next()
+    }
+    head.appendChild(style)
+  }
+  bases.forEach(candidate)
+  setTimeout(localStart, 2200)
+})({"bases":["https://fastly.jsdelivr.net/gh/yanyc3603883907-rgb/christmas-tree@a1ceb781cb1cfb9c15da724d90b61ea5a9da28a5/"],"css":{"path":"assets/index-faewDxIz.css","integrity":"sha384-3+79Vf+/G3r2gCZctE0i8E6uHZ1zxs5TK07bSIyZgeHednurr6rjGiwdBbsUveND"},"scripts":[{"path":"assets/index-CZCd6Zil.js","integrity":"sha384-sDILj4l5eTSFU7Zi6V5Z3HQoHJgFnpBL5Tb/Z9tcgeXElmra2tGX9d87cClfOVCg"},{"path":"assets/three--j-7zjwx.js","integrity":"sha384-yOEwjySvlU0eyVCc2m6AAeklpUmh+v2msMYLN8bwS7evsdVWEitej0ojMaLW2g8m"}],"shared":["https://unpkg.com/@feilciathegoat/dec26@1.0.2/","https://fastly.jsdelivr.net/npm/@feilciathegoat/dec26@1.0.2/"]})</script>
 </body>
 </html>
